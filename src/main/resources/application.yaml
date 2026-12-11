@@ -4,6 +4,8 @@ server:
 spring:
   application:
     name: bank-api-gateway
+  config:
+    import: optional:configserver:${CONFIG_SERVER_URL:http://localhost:8888}
   cloud:
     gateway:
       server:
@@ -19,3 +21,9 @@ eureka:
       defaultZone: ${EUREKA_SERVER_URL:http://localhost:8761/eureka/}
   instance:
     prefer-ip-address: true
+
+bank:
+  security:
+    jwt:
+      issuer: bank-auth-service
+      secret: ${JWT_SECRET:c2VjcmV0LWtleS1mb3ItYmFuay1hdXRoLXNlcnZpY2UtMzJieXRlcw==}
