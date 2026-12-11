@@ -32,9 +32,13 @@ public class PhaseThreeRoutes {
 								"^/catalogs/debit-card-statuses$",
 								"/api/v1/catalogs/statuses"))
 						.uri("lb://debit-card-service"))
-				.route("yanki-service", route -> route.path("/yanki", "/yanki/**")
+				.route("yanki-wallet-registration", route -> route.path("/yanki")
 						.filters(filters -> filters.rewritePath(
-								"^/yanki(?<segment>/.*)?$", "/api/v1/wallets${segment}"))
+								"^/yanki$", "/api/v1/wallets"))
+						.uri("lb://yanki-service"))
+				.route("yanki-service", route -> route.path("/yanki/**")
+						.filters(filters -> filters.rewritePath(
+								"^/yanki(?<segment>/.*)?$", "/api/v1${segment}"))
 						.uri("lb://yanki-service"))
 				.route("yanki-document-catalog", route -> route.path("/catalogs/yanki-document-types")
 						.filters(filters -> filters.rewritePath(

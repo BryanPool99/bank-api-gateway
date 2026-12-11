@@ -32,6 +32,7 @@ class BankApiGatewayApplicationTests {
                 "auth-role-catalog",
                 "debit-card-service",
                 "debit-card-status-catalog",
+                "yanki-wallet-registration",
                 "yanki-service",
                 "yanki-document-catalog");
     }
